@@ -1,0 +1,73 @@
+const id="adnd2e-lance-ui";
+const packs={encounters:"Scenes",cast:"Cast",guide:"Room keys",tools:"GM tools"};
+Hooks.once("init",()=>{
+ game.settings.register(id,"style",{name:"War of the Lance appearance",scope:"client",config:true,type:String,choices:{night:"Night watch",day:"Parchment",off:"Foundry default"},default:"night",onChange:mount});
+});
+function mount(){
+ if(game.system.id!=="adnd2e")return;
+ controller.abort();controller=new AbortController(); document.querySelector("#lance-desk")?.remove();
+ const mode=game.settings.get(id,"style");
+ document.body.dataset.lance=mode;
+ if(mode==="off"||!game.user.isGM)return;
+ const host=document.createElement("aside");
+ host.id="lance-desk";
+ host.setAttribute("aria-label","War of the Lance GM controls");
+ host.innerHTML=`<div class="l-head"><span class="l-moons" aria-hidden="true"><i></i><i></i><i></i></span><strong title="Drag to move · Double-click to reset">War of the Lance</strong><button data-theme title="Switch palette" aria-label="Switch palette">◐</button><button data-fold title="Collapse or expand" aria-label="Collapse or expand">−</button></div><div class="l-body"><div class="l-rule">DRAGONLANCE CLASSICS</div><nav></nav><section hidden><input type="search" placeholder="Search this book…" aria-label="Filter compendium"><div class="l-list"></div></section></div>`;
+ document.body.append(host);
+ const q=s=>host.querySelector(s), body=q(".l-body"), panel=q("section"), filter=q("input"), list=q(".l-list");
+ const key=id+"."+game.world.id;
+ const save=()=>localStorage.setItem(key,JSON.stringify([host.offsetLeft,host.offsetTop,body.hidden]));
+ function place(x,y){
+ host.style.left=Math.max(0,Math.min(x,innerWidth-host.offsetWidth))+"px";
+ host.style.top=Math.max(0,Math.min(y,innerHeight-host.offsetHeight))+"px";
+ }
+ function fold(v){body.hidden=v;q("[data-fold]").textContent=v?"+":"−";q("[data-fold]").setAttribute("aria-expanded",String(!v))}
+ let state;
+ try{state=JSON.parse(localStorage.getItem(key))}catch{}
+ if(state){fold(state[2]);place(...state)}else{fold(innerWidth<1000);place(115,115)}
+ q("[data-fold]").onclick=()=>{fold(!body.hidden);place(host.offsetLeft,host.offsetTop);save()};
+ q("[data-theme]").onclick=()=>game.settings.set(id,"style",mode==="night"?"day":"night");
+ const handle=q("strong");
+ handle.onpointerdown=e=>{
+  if(e.button!==0)return;
+  handle.setPointerCapture(e.pointerId);
+  const dx=e.clientX-host.offsetLeft,dy=e.clientY-host.offsetTop;
+  handle.onpointermove=v=>place(v.clientX-dx,v.clientY-dy);
+  handle.onlostpointercapture=()=>{handle.onpointermove=null;save()};
+ };
+ handle.ondblclick=()=>{place(115,115);save()};
+ const resize=()=>place(host.offsetLeft,host.offsetTop);
+ window.addEventListener("resize",resize,{signal:controller.signal});
+ let selected="";
+ for(const [name,label] of Object.entries(packs)){
+  const b=document.createElement("button");b.textContent=label;q("nav").append(b);
+  b.onclick=async()=>{
+   selected=selected===name?"":name;
+   for(const el of q("nav").children)el.setAttribute("aria-pressed",String(selected!==""&&el===b));
+   panel.hidden=!selected;if(!selected)return;
+   filter.value="";filter.oninput=null;list.textContent="Loading…";
+   try{
+    const pack=game.packs.get("adnd2e-lanceclassics."+name);
+    if(!pack)throw Error("Enable Dragonlance Classics (DLC1 DLC2 DLC3) in Manage Modules.");
+    const index=await pack.getIndex();
+    if(selected!==name)return;
+    const docs=Array.from(index.values()).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+    const render=()=>{
+     list.replaceChildren();
+     for(const doc of docs){
+      if(!doc.name.toLowerCase().includes(filter.value.toLowerCase()))continue;
+      const row=document.createElement("button");row.textContent=doc.name;
+      row.onclick=async()=>{try{const d=await pack.getDocument(doc._id);d.sheet.render(true)}catch(e){ui.notifications.warn(e.message)}};
+      list.append(row);
+     }
+     if(!list.children.length)list.textContent="No matching entries";
+     list.scrollTop=0;resize();
+    };
+    filter.oninput=render;render();filter.focus();
+   }catch(e){list.textContent=e.message;resize()}
+  };
+ }
+}
+let controller=new AbortController();
+Hooks.once("ready",mount);
+

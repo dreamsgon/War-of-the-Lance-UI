@@ -1,0 +1,25 @@
+{
+  "id": "adnd2e-lance-ui",
+  "title": "AD&D 2E â€¢ War of the Lance UI",
+  "version": "1.0.1",
+  "description": "Krynn tabletop theme with three moons, movable GM shortcuts and searchable Dragonlance Classics compendiums. Drag the title to move. Double-click it to reset.",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "adnd2e"
+      }
+    ]
+  },
+  "styles": [
+    "lance.css"
+  ],
+  "esmodules": [
+    "lance.mjs"
+  ],
+  "manifest": "https://raw.githubusercontent.com/dreamsgon/War-of-the-Lance-UI/main/module.json",
+  "download": "https://raw.githubusercontent.com/dreamsgon/War-of-the-Lance-UI/main/adnd2e-lance-ui.zip"
+}

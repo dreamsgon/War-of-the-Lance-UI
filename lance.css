@@ -1,0 +1,30 @@
+body[data-lance="night"]{--l-bg:#151f2a;--l-top:#263949;--l-ink:#f8edda;--l-metal:#e4bf79;--l-edge:#917848;--l-wash:#344756}
+body[data-lance="day"]{--l-bg:#eee3cc;--l-top:#fff4dc;--l-ink:#30271e;--l-metal:#702524;--l-edge:#967447;--l-wash:#e5d1ae}
+body:is([data-lance="night"],[data-lance="day"]) :is(#scene-controls .ui-control,#sidebar-tabs .ui-control,#scene-navigation .scene-navigation-menu .scene,#hotbar #action-bar .slot,#players-active,.adnd2e.sheet .window-header){
+ background-color:var(--l-bg);color:var(--l-ink);border:1px solid var(--l-edge);border-radius:4px;box-shadow:0 2px 5px #0005
+}
+body:is([data-lance="night"],[data-lance="day"]) :is(#scene-controls .ui-control,#sidebar-tabs .ui-control,#scene-navigation .scene-navigation-menu .scene,#hotbar #action-bar .slot):is(.active,.view,:hover,[aria-pressed="true"]){
+ background-color:#77252b;color:#fff4d7;border-color:#edc57c;box-shadow:inset 0 -2px #edc57c
+}
+body:is([data-lance="night"],[data-lance="day"]) .adnd2e.sheet .window-header :is(.window-title,button){color:var(--l-ink)}
+body:is([data-lance="night"],[data-lance="day"]) #sidebar-content.expanded{border-inline-start:2px solid var(--l-edge)}
+#lance-desk{position:fixed;z-index:65;pointer-events:auto;width:min(302px,98vw);max-height:95vh;overflow:auto;background:linear-gradient(130deg,var(--l-top),var(--l-bg) 75%);border:1px solid var(--l-edge);box-shadow:0 8px 24px #0006,inset 0 0 0 3px var(--l-bg),inset 0 0 0 4px var(--l-edge);border-radius:7px;padding:10px;color:var(--l-ink);font:14px Georgia,serif}
+#lance-desk *{box-sizing:border-box}
+#lance-desk [hidden]{display:none}
+#lance-desk .l-head,#lance-desk .l-moons,#lance-desk .l-rule{display:flex;align-items:center;gap:5px}
+#lance-desk strong{flex:1;cursor:move;user-select:none;touch-action:none;text-align:center;font:small-caps bold 18px Georgia,serif;color:var(--l-ink)}
+#lance-desk .l-moons{gap:3px;padding-left:3px}
+#lance-desk i{width:11px;height:11px;border-radius:50%;background:#fff6cf;box-shadow:0 0 6px #ffefa969;border:1px solid #c59d5e}
+#lance-desk i+i{background:#bb3932;transform:translateY(-4px)}
+#lance-desk i+i+i{background:#0c1019;transform:none}
+#lance-desk .l-rule{font:10px Georgia,serif;letter-spacing:2px;color:var(--l-metal);margin:10px 1px}
+#lance-desk .l-rule:before,#lance-desk .l-rule:after{content:"";height:1px;background:var(--l-edge);flex:1}
+#lance-desk nav{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#lance-desk button,#lance-desk input{display:block;width:100%;height:auto;background:var(--l-bg);color:var(--l-ink);font:14px/1.3 Georgia,serif;padding:7px;border:1px solid var(--l-edge);border-radius:3px;cursor:pointer;white-space:normal}
+#lance-desk .l-head button{width:25px;padding:2px;font-size:16px;color:var(--l-metal)}
+#lance-desk .l-list{max-height:35vh;overflow:auto;margin-top:6px}
+#lance-desk .l-list button{text-align:left;border:0;border-bottom:1px solid var(--l-edge);background:transparent;font:13px/1.4 system-ui}
+#lance-desk button:is(:hover,[aria-pressed=true]){background:#782a2c;color:#fff2d2}
+#lance-desk input{cursor:text;margin-top:8px;user-select:text}
+#lance-desk input::placeholder{color:var(--l-ink);opacity:.7}
+#lance-desk :focus-visible{outline:2px solid var(--l-metal)}
