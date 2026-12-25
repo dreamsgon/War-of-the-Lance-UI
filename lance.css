@@ -28,3 +28,58 @@ body:is([data-lance="night"],[data-lance="day"]) #sidebar-content.expanded{borde
 #lance-desk input{cursor:text;margin-top:8px;user-select:text}
 #lance-desk input::placeholder{color:var(--l-ink);opacity:.7}
 #lance-desk :focus-visible{outline:2px solid var(--l-metal)}
+/* Only style native sidebar chrome. Keep image thumbnails and custom chat cards intact. */
+#lance-desk .l-head strong{font-size:16px}
+#lance-desk .l-head button{flex:0 0 23px}
+body:is([data-lance="night"],[data-lance="day"]) :is(#sidebar-content .sidebar-tab,.sidebar-popout.sidebar-tab){
+ --sidebar-background:var(--l-bg);
+ --color-text-primary:var(--l-ink);
+ --color-text-secondary:var(--l-ink);
+ --color-text-emphatic:var(--l-metal);
+ --color-text-subtle:var(--l-ink);
+ --color-border-light-primary:var(--l-edge);
+ --button-text-color:var(--l-ink);
+ --button-background-color:var(--l-top);
+ --button-border-color:var(--l-edge);
+ --button-hover-background-color:#742630;
+ --button-hover-text-color:#fff4d7;
+ --input-background-color:var(--l-bg);
+ --input-text-color:var(--l-ink);
+ --input-placeholder-color:var(--l-ink);
+ color:var(--l-ink);
+ background:linear-gradient(160deg,var(--l-top),var(--l-bg) 48%);
+ box-shadow:inset 0 0 0 1px var(--l-edge);
+ scrollbar-color:var(--l-edge) transparent;
+}
+body:is([data-lance="night"],[data-lance="day"]) :is(#sidebar-content,.sidebar-popout){
+ & .directory-header,& .directory-footer,& .combat-tracker-header,& .combat-tracker-footer,& .playlists-sidebar .global-control{
+  background:var(--l-top);border-block:1px solid var(--l-edge);color:var(--l-ink)
+ }
+ & :is(.directory-header,.directory-footer,.combat-tracker-header,.combat-tracker-footer,.settings-sidebar) button:not(.icon){
+  background:linear-gradient(var(--l-top),var(--l-bg));color:var(--l-ink);border:1px solid var(--l-edge);font-family:Georgia,serif;font-size:13px;
+ }
+ & :is(.directory-header,.directory-footer,.combat-tracker-header,.combat-tracker-footer,.settings-sidebar) button:is(:hover,:focus-visible){
+  background:#77252b;color:#fff4d7;border-color:#edc57c
+ }
+ & .directory-header search{color:var(--l-metal);padding:4px}
+ & .directory-header search input{
+  background:var(--l-bg);color:var(--l-ink);border:1px solid var(--l-edge);border-radius:4px;padding-inline:8px;
+ }
+ & .directory-header search input::placeholder{color:var(--l-ink);opacity:.78}
+ & .directory-header search :is(i,button.icon){color:var(--l-metal)}
+ & .directory-item.document{border-bottom:1px solid color-mix(in srgb,var(--l-edge) 48%,transparent);color:var(--l-ink)}
+ & .directory-item.document:not(.scene):hover{background:var(--l-wash)}
+ & .directory-item:not(.scene) .entry-name{color:var(--l-ink);text-shadow:none}
+ & li.folder>.folder-header{background-color:var(--l-wash);border-left:3px solid var(--l-edge);border-bottom:1px solid var(--l-edge);color:var(--l-ink);font-family:Georgia,serif}
+ & li.folder>.folder-header[style*="background"]{color:#fff;text-shadow:0 1px 4px #000}
+ & .scenes-sidebar .scene{position:relative;background:radial-gradient(ellipse at top,var(--l-wash),var(--l-bg));border:1px solid var(--l-edge);border-radius:5px;overflow:hidden;margin:4px 5px}
+ & .scenes-sidebar .scene .entry-name{
+  font:small-caps bold 18px/1.2 Georgia,serif;letter-spacing:.4px;color:var(--l-ink);text-shadow:none;
+  background:linear-gradient(transparent 5%,color-mix(in srgb,var(--l-bg) 88%,transparent) 37% 64%,transparent 96%);
+  box-shadow:inset 0 0 0 3px var(--l-bg),inset 0 0 0 4px var(--l-edge)
+ }
+ & .scenes-sidebar .scene .entry-name::before,& .scenes-sidebar .scene .entry-name::after{content:"◆";font-size:10px;vertical-align:middle;color:var(--l-metal);margin:0 7px}
+ & .scenes-sidebar .scene:is(.active,:hover) .entry-name{box-shadow:inset 0 0 0 3px #77252b,inset 0 0 0 4px #edc57c}
+ & .chat-form textarea,& #chat-message{background-color:var(--l-bg);border:1px solid var(--l-edge);color:var(--l-ink)}
+}
+

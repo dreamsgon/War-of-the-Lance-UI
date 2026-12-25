@@ -1,6 +1,13 @@
 const id="adnd2e-lance-ui";
 const packs={encounters:"Scenes",cast:"Cast",guide:"Room keys",tools:"GM tools"};
+function toggleDesk(){
+ if(!game.user.isGM)return false;
+ game.settings.set(id,"showPanel",!game.settings.get(id,"showPanel"));
+ return true;
+}
 Hooks.once("init",()=>{
+ game.settings.register(id,"showPanel",{name:"Show War of the Lance GM panel",hint:"GM only. Toggle with Alt+Shift+L or rebind in Configure Controls.",scope:"client",config:true,type:Boolean,default:true,onChange:mount});
+ game.keybindings.register(id,"toggleDesk",{name:"Toggle War of the Lance GM panel",restricted:true,editable:[{key:"KeyL",modifiers:["Alt","Shift"]}],onDown:toggleDesk});
  game.settings.register(id,"style",{name:"War of the Lance appearance",scope:"client",config:true,type:String,choices:{night:"Night watch",day:"Parchment",off:"Foundry default"},default:"night",onChange:mount});
 });
 function mount(){
@@ -8,11 +15,11 @@ function mount(){
  controller.abort();controller=new AbortController(); document.querySelector("#lance-desk")?.remove();
  const mode=game.settings.get(id,"style");
  document.body.dataset.lance=mode;
- if(mode==="off"||!game.user.isGM)return;
+ if(mode==="off"||!game.user.isGM||!game.settings.get(id,"showPanel"))return;
  const host=document.createElement("aside");
  host.id="lance-desk";
  host.setAttribute("aria-label","War of the Lance GM controls");
- host.innerHTML=`<div class="l-head"><span class="l-moons" aria-hidden="true"><i></i><i></i><i></i></span><strong title="Drag to move · Double-click to reset">War of the Lance</strong><button data-theme title="Switch palette" aria-label="Switch palette">◐</button><button data-fold title="Collapse or expand" aria-label="Collapse or expand">−</button></div><div class="l-body"><div class="l-rule">DRAGONLANCE CLASSICS</div><nav></nav><section hidden><input type="search" placeholder="Search this book…" aria-label="Filter compendium"><div class="l-list"></div></section></div>`;
+ host.innerHTML=`<div class="l-head"><span class="l-moons" aria-hidden="true"><i></i><i></i><i></i></span><strong title="Drag to move · Double-click to reset">War of the Lance</strong><button data-theme title="Switch palette" aria-label="Switch palette">◐</button><button data-fold title="Collapse or expand" aria-label="Collapse or expand">−</button><button data-hide title="Hide panel · Alt+Shift+L to restore" aria-label="Hide panel">×</button></div><div class="l-body"><div class="l-rule">DRAGONLANCE CLASSICS</div><nav></nav><section hidden><input type="search" placeholder="Search this book…" aria-label="Filter compendium"><div class="l-list"></div></section></div>`;
  document.body.append(host);
  const q=s=>host.querySelector(s), body=q(".l-body"), panel=q("section"), filter=q("input"), list=q(".l-list");
  const key=id+"."+game.world.id;
@@ -26,6 +33,7 @@ function mount(){
  try{state=JSON.parse(localStorage.getItem(key))}catch{}
  if(state){fold(state[2]);place(...state)}else{fold(innerWidth<1000);place(115,115)}
  q("[data-fold]").onclick=()=>{fold(!body.hidden);place(host.offsetLeft,host.offsetTop);save()};
+ q("[data-hide]").onclick=toggleDesk;
  q("[data-theme]").onclick=()=>game.settings.set(id,"style",mode==="night"?"day":"night");
  const handle=q("strong");
  handle.onpointerdown=e=>{
