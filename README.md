@@ -4,11 +4,11 @@ A Foundry VTT 14 theme for the adnd2e system. Install using [module.json](https:
 
 ## Dice of Krynn
 
-Enable Dice So Nice and this module. In Dice So Nice appearance settings, choose a War of the Lance color theme for all dice. For custom 1 and 20 faces choose the matching Crest d20 dice system. Save your appearance. Each player can choose independently. The theme does not change rolls.
+Enable Dice So Nice and this module. Under Dice So Nice appearance, choose a **Sculpted** system in **War of the Lance** and save. Each player can choose independently. Each set has d4, d6, d8, d10, percentile, d12 and d20 models. Select the matching color theme for additional standard dice. The dice are cosmetic.
 
-![Illustration of the eight dice finishes](Dice-of-Krynn.webp)
+![Render of the sculpted dice](Dice-of-Krynn.webp)
 
-The illustration uses the included textures. The lighting, relief and label scale depend on your Dice So Nice settings. Tested with a local preview harness targeting the 6.4.6 API.
+The preview uses the included 3D models. Lighting varies with your Dice So Nice settings. Tested locally with the glTF loader from 6.4.6. In-world rolls have not been tested.
 
 ## Tabletop
 

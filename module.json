@@ -1,8 +1,8 @@
 {
   "id": "adnd2e-lance-ui",
-  "title": "AD&D 2E â€¢ War of the Lance UI",
+  "title": "AD&D 2E \u2022 War of the Lance UI",
   "version": "1.1.0",
-  "description": "Eight optional Dice So Nice finishes and matching crest d20s, themed sidebar and movable Classics GM panel. Alt+Shift+L toggles the panel.",
+  "description": "Eight sculpted Dice So Nice sets, themed sidebar and movable Classics GM panel. Alt+Shift+L toggles the panel.",
   "compatibility": {
     "minimum": "14",
     "verified": "14"

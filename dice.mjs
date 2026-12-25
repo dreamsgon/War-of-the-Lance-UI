@@ -9,10 +9,10 @@ Hooks.once("diceSoNiceReady",async dice=>{
   try {
    await dice.addTexture(id,{name:group+" · "+name,composite:"source-over",source:path+".webp",bump:path+"-relief.webp"});
    await dice.addColorset({...colors,name:id,description:name,category:group,texture:id,outline:colors.edge});
-   dice.addSystem({id,name:name+" · Crest d20",group});
-   const labels=Array.from({length:20},(_,i)=>String(i+1));
-   for(const n of [1,20]) labels[n-1]=path+"-"+n+".webp";
-   dice.addDicePreset({system:id,type:"d20",labels,colorset:id,labelScale:0.89});
+   dice.addSystem({id,name:name+" · Sculpted",group});
+   for(const type of ["d4","d6","d8","d10","d100","d12","d20"]){
+    dice.addDicePreset({type,system:id,modelFile:path+"-"+type+".glb"});
+   }
   }catch(e){console.error("War of the Lance | Unable to load "+name,e)}
  }));
 });
