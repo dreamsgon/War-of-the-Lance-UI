@@ -1,14 +1,14 @@
 body[data-lance="night"]{--l-bg:#151f2a;--l-top:#263949;--l-ink:#f8edda;--l-metal:#e4bf79;--l-edge:#917848;--l-wash:#344756}
 body[data-lance="day"]{--l-bg:#eee3cc;--l-top:#fff4dc;--l-ink:#30271e;--l-metal:#702524;--l-edge:#967447;--l-wash:#e5d1ae}
 body:is([data-lance="night"],[data-lance="day"]) :is(#scene-controls .ui-control,#sidebar-tabs .ui-control,#scene-navigation .scene-navigation-menu .scene,#hotbar #action-bar .slot,#players-active,.adnd2e.sheet .window-header){
- background-color:var(--l-bg);color:var(--l-ink);border:1px solid var(--l-edge);border-radius:4px;box-shadow:0 2px 5px #0005
+ background-color:var(--l-bg);color:var(--l-ink);border:1px solid var(--l-edge);border-radius:1px;box-shadow:0 2px 5px #0005
 }
 body:is([data-lance="night"],[data-lance="day"]) :is(#scene-controls .ui-control,#sidebar-tabs .ui-control,#scene-navigation .scene-navigation-menu .scene,#hotbar #action-bar .slot):is(.active,.view,:hover,[aria-pressed="true"]){
  background-color:#77252b;color:#fff4d7;border-color:#edc57c;box-shadow:inset 0 -2px #edc57c
 }
 body:is([data-lance="night"],[data-lance="day"]) .adnd2e.sheet .window-header :is(.window-title,button){color:var(--l-ink)}
 body:is([data-lance="night"],[data-lance="day"]) #sidebar-content.expanded{border-inline-start:2px solid var(--l-edge)}
-#lance-desk{position:fixed;z-index:65;pointer-events:auto;width:min(302px,98vw);max-height:95vh;overflow:auto;background:linear-gradient(130deg,var(--l-top),var(--l-bg) 75%);border:1px solid var(--l-edge);box-shadow:0 8px 24px #0006,inset 0 0 0 3px var(--l-bg),inset 0 0 0 4px var(--l-edge);border-radius:7px;padding:10px;color:var(--l-ink);font:14px Georgia,serif}
+#lance-desk{position:fixed;z-index:65;pointer-events:auto;width:min(324px,calc(100vw - 12px));box-sizing:border-box;max-height:95vh;overflow:auto;background:linear-gradient(130deg,var(--l-top),var(--l-bg) 75%);border:1px solid var(--l-edge);box-shadow:0 8px 24px #0006,inset 0 0 0 3px var(--l-bg),inset 0 0 0 4px var(--l-edge);border-radius:1px;padding:14px;color:var(--l-ink);font:14px Georgia,serif}
 #lance-desk *{box-sizing:border-box}
 #lance-desk [hidden]{display:none}
 #lance-desk .l-head,#lance-desk .l-moons,#lance-desk .l-rule{display:flex;align-items:center;gap:5px}
@@ -20,7 +20,7 @@ body:is([data-lance="night"],[data-lance="day"]) #sidebar-content.expanded{borde
 #lance-desk .l-rule{font:10px Georgia,serif;letter-spacing:2px;color:var(--l-metal);margin:10px 1px}
 #lance-desk .l-rule:before,#lance-desk .l-rule:after{content:"";height:1px;background:var(--l-edge);flex:1}
 #lance-desk nav{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-#lance-desk button,#lance-desk input{display:block;width:100%;height:auto;background:var(--l-bg);color:var(--l-ink);font:14px/1.3 Georgia,serif;padding:7px;border:1px solid var(--l-edge);border-radius:3px;cursor:pointer;white-space:normal}
+#lance-desk button,#lance-desk input{display:block;width:100%;height:auto;background:var(--l-bg);color:var(--l-ink);font:14px/1.3 Georgia,serif;padding:7px;border:1px solid var(--l-edge);border-radius:1px;cursor:pointer;white-space:normal}
 #lance-desk .l-head button{width:25px;padding:2px;font-size:16px;color:var(--l-metal)}
 #lance-desk .l-list{max-height:35vh;overflow:auto;margin-top:6px}
 #lance-desk .l-list button{text-align:left;border:0;border-bottom:1px solid var(--l-edge);background:transparent;font:13px/1.4 system-ui}
@@ -30,7 +30,7 @@ body:is([data-lance="night"],[data-lance="day"]) #sidebar-content.expanded{borde
 #lance-desk :focus-visible{outline:2px solid var(--l-metal)}
 /* Only style native sidebar chrome. Keep image thumbnails and custom chat cards intact. */
 #lance-desk .l-head strong{font-size:16px}
-#lance-desk .l-head button{flex:0 0 23px}
+#lance-desk .l-head button{flex:0 0 21px}
 body:is([data-lance="night"],[data-lance="day"]) :is(#sidebar-content .sidebar-tab,.sidebar-popout.sidebar-tab){
  --sidebar-background:var(--l-bg);
  --color-text-primary:var(--l-ink);
@@ -63,7 +63,7 @@ body:is([data-lance="night"],[data-lance="day"]) :is(#sidebar-content,.sidebar-p
  }
  & .directory-header search{color:var(--l-metal);padding:4px}
  & .directory-header search input{
-  background:var(--l-bg);color:var(--l-ink);border:1px solid var(--l-edge);border-radius:4px;padding-inline:8px;
+  background:var(--l-bg);color:var(--l-ink);border:1px solid var(--l-edge);border-radius:1px;padding-inline:8px;
  }
  & .directory-header search input::placeholder{color:var(--l-ink);opacity:.78}
  & .directory-header search :is(i,button.icon){color:var(--l-metal)}
@@ -72,7 +72,7 @@ body:is([data-lance="night"],[data-lance="day"]) :is(#sidebar-content,.sidebar-p
  & .directory-item:not(.scene) .entry-name{color:var(--l-ink);text-shadow:none}
  & li.folder>.folder-header{background-color:var(--l-wash);border-left:3px solid var(--l-edge);border-bottom:1px solid var(--l-edge);color:var(--l-ink);font-family:Georgia,serif}
  & li.folder>.folder-header[style*="background"]{color:#fff;text-shadow:0 1px 4px #000}
- & .scenes-sidebar .scene{position:relative;background:radial-gradient(ellipse at top,var(--l-wash),var(--l-bg));border:1px solid var(--l-edge);border-radius:5px;overflow:hidden;margin:4px 5px}
+ & .scenes-sidebar .scene{position:relative;background:radial-gradient(ellipse at top,var(--l-wash),var(--l-bg));border:1px solid var(--l-edge);border-radius:1px;overflow:hidden;margin:4px 5px}
  & .scenes-sidebar .scene .entry-name{
   font:small-caps bold 18px/1.2 Georgia,serif;letter-spacing:.4px;color:var(--l-ink);text-shadow:none;
   background:linear-gradient(transparent 5%,color-mix(in srgb,var(--l-bg) 88%,transparent) 37% 64%,transparent 96%);
@@ -82,4 +82,30 @@ body:is([data-lance="night"],[data-lance="day"]) :is(#sidebar-content,.sidebar-p
  & .scenes-sidebar .scene:is(.active,:hover) .entry-name{box-shadow:inset 0 0 0 3px #77252b,inset 0 0 0 4px #edc57c}
  & .chat-form textarea,& #chat-message{background-color:var(--l-bg);border:1px solid var(--l-edge);color:var(--l-ink)}
 }
+
+/* Restore native launchers automatically when the GM desk is hidden. */
+body:has(#lance-desk .l-guides) button:is(.ff1-open,.mmi-open,.mm2-open,.mms-open,.dla-open,.lmy-open,.mop-open,.mc80-open,.ps-open){display:none!important}
+body:is([data-lance="night"],[data-lance="day"]) :is(#sidebar-content,.sidebar-popout) :is(.sidebar-tab,.directory-header button,.directory-footer button,.folder-header,.directory-item,search input){border-radius:1px}
+#lance-desk{--hair:color-mix(in srgb,var(--l-edge) 48%,transparent);background:linear-gradient(145deg,var(--l-top),var(--l-bg) 58%);scrollbar-width:thin;scrollbar-color:var(--l-edge) var(--l-bg)}
+#lance-desk .l-head strong{font-size:16px;letter-spacing:.1px}
+#lance-desk .l-head button{border:1px solid transparent;background:transparent;box-shadow:none}
+#lance-desk .l-head button:hover{background:var(--l-wash);border-color:var(--l-edge);color:var(--l-ink)}
+#lance-desk .l-rule{font:11px Georgia,serif;letter-spacing:2.1px;text-transform:uppercase;margin:14px 0 10px;gap:10px}
+#lance-desk .l-rule:before,#lance-desk .l-rule:after{background:var(--hair)}
+#lance-desk nav{gap:1px;background:var(--hair);border:1px solid var(--hair)}
+#lance-desk nav button{border:0;border-radius:0;padding:9px 4px;letter-spacing:.25px}
+#lance-desk .l-guides{padding:0;margin:0;border:0;background:none}
+#lance-desk .l-guides summary{cursor:pointer;list-style:none;user-select:none}
+#lance-desk .l-guides summary:hover{color:var(--l-ink)}
+#lance-desk .l-guides summary span{font:14px Georgia;letter-spacing:0}
+#lance-desk .l-guides[open] summary span{transform:rotate(90deg)}
+#lance-desk .l-guides:not([open]) summary{margin-bottom:1px}
+#lance-desk .l-guides button{display:grid;grid-template-columns:18px minmax(0,1fr) 10px;align-items:center;gap:10px;text-align:left;background:transparent;border:0;border-radius:0;border-bottom:1px solid var(--hair);padding:7px 6px;font:14px/1.3 Georgia,serif;box-shadow:none;color:var(--l-ink)}
+#lance-desk .l-guides button:last-child{border-bottom:0}
+#lance-desk .l-guides svg{width:17px;height:17px;color:var(--l-metal)}
+#lance-desk .l-guides button::after{content:"›";font:17px/1 Georgia;color:var(--l-metal)}
+#lance-desk .l-guides button:hover{background:var(--l-wash);box-shadow:inset 2px 0 var(--l-metal)}
+#lance-desk .l-guides button:hover span{color:var(--l-metal)}
+
+
 

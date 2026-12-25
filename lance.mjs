@@ -1,5 +1,16 @@
 const id="adnd2e-lance-ui";
 const packs={encounters:"Scenes",cast:"Cast",guide:"Room keys",tools:"GM tools"};
+const guides=[
+ ["dragonlance-adventures","Dragonlance Adventures","M12 2l3 6-3 11L9 8zM8 10L2 7l4 7 5 3m5-7 6-3-4 7-5 3M12 18v4"],
+ ["classic-folio","Fiend Folio","M4 4l5 5h6l5-5-2 10-6 6-6-6zM8 12l2 1m6-1-2 1"],
+ ["classic-mm1","Monster Manual I","book"],
+ ["classic-mm2","Monster Manual II","book"],
+ ["classic-mm2-extra","Monster Manual II Supplement","book"],
+ ["lost-mythologies","Lost Mythologies","M2 9l10-6 10 6zM3 21h18M5 18h14M7 11v5m5-5v5m5-5v5"],
+ ["manual-planes","Manual of the Planes","M12 2l9 10-9 10-9-10zM12 7l4 5-4 5-4-5z"],
+ ["monster-cards","Monster Cards","M7 6h12v15H7zM4 17L2 5l12-3M13 10l2 3-2 3-2-3z"],
+ ["planescape","Planescape","M12 3a9 9 0 1 0 .1 0M16 8l-2 6-6 2 2-6z"]
+];
 function toggleDesk(){
  if(!game.user.isGM)return false;
  game.settings.set(id,"showPanel",!game.settings.get(id,"showPanel"));
@@ -46,6 +57,28 @@ function mount(){
  handle.ondblclick=()=>{place(115,115);save()};
  const resize=()=>place(host.offsetLeft,host.offsetTop);
  window.addEventListener("resize",resize,{signal:controller.signal});
+ const books=document.createElement("details");
+ books.className="l-guides";
+ books.open=localStorage.getItem(key+".guides")!=="closed";
+ books.innerHTML='<summary class="l-rule">Field guides<span aria-hidden="true">›</span></summary>';
+ const book="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14";
+ for(const [slug,title,art] of guides){
+  const mod=game.modules.get("adnd2e-"+slug);
+  if(!mod?.active)continue;
+  const button=document.createElement("button");
+  button.type="button";
+  button.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${art==="book"?book:art}"/></svg><span>${title}</span>`;
+  button.onclick=()=>{
+   if(typeof mod.api?.openGuide==="function")mod.api.openGuide();
+   else ui.notifications.warn(title+" is not ready. Check the module in Manage Modules.");
+  };
+  books.append(button);
+ }
+ if(books.childElementCount>1){
+  body.append(books);
+  books.ontoggle=()=>{localStorage.setItem(key+".guides",books.open?"open":"closed");resize()};
+  resize();
+ }
  let selected="";
  for(const [name,label] of Object.entries(packs)){
   const b=document.createElement("button");b.textContent=label;q("nav").append(b);
@@ -78,4 +111,5 @@ function mount(){
 }
 let controller=new AbortController();
 Hooks.once("ready",mount);
+
 

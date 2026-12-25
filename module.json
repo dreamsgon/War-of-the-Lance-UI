@@ -1,7 +1,7 @@
 {
   "id": "adnd2e-lance-ui",
   "title": "AD&D 2E \u2022 War of the Lance UI",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Eight sculpted Dice So Nice sets, themed sidebar and movable Classics GM panel. Alt+Shift+L toggles the panel.",
   "compatibility": {
     "minimum": "14",
@@ -22,5 +22,5 @@
     "dice.mjs"
   ],
   "manifest": "https://raw.githubusercontent.com/dreamsgon/War-of-the-Lance-UI/main/module.json",
-  "download": "https://raw.githubusercontent.com/dreamsgon/War-of-the-Lance-UI/main/adnd2e-lance-ui-1.1.0.zip"
+  "download": "https://raw.githubusercontent.com/dreamsgon/War-of-the-Lance-UI/main/adnd2e-lance-ui-1.2.0.zip"
 }
